@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rules & Agreement | Binary Goat Bot</title>
+
+<!-- ✅ Mobile viewport -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    min-height:100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url("ChatGPT Image Dec 27, 2025, 03_25_18 AM.png") no-repeat center center;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    color:#fff;
+}
+
+/* MAIN CONTAINER */
+.container{
+    width:100%;
+    max-width:520px;
+    margin:20px;
+    background:rgba(0,0,0,0.6);
+    padding:20px;
+    border-radius:16px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+/* TITLE */
+h1{
+    text-align:center;
+    margin-bottom:18px;
+    color:#00ffcc;
+    font-size:22px;
+}
+
+/* RULES */
+.rules{
+    max-height:55vh;
+    overflow-y:auto;
+    padding-right:5px;
+}
+
+.rules p{
+    margin-bottom:10px;
+    padding:12px;
+    background:rgba(255,255,255,0.08);
+    border-left:4px solid #00ffcc;
+    border-radius:6px;
+    font-size:14px;
+}
+
+/* BUTTONS */
+.buttons{
+    display:flex;
+    gap:12px;
+    margin-top:20px;
+    flex-direction:column;
+}
+
+button, a{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    text-align:center;
+    text-decoration:none;
+}
+
+.translate-btn{
+    background:#ffaa00;
+    color:#000;
+}
+
+.agree-btn{
+    background:#00ffcc;
+    color:#000;
+}
+
+button:hover, a:hover{
+    opacity:0.9;
+}
+
+.note{
+    margin-top:15px;
+    font-size:12px;
+    opacity:0.85;
+    text-align:center;
+}
+
+/* SMALL PHONES */
+@media(max-width:360px){
+    h1{font-size:20px;}
+    .rules p{font-size:13px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📜 Rules & Agreement</h1>
+
+    <div class="rules" id="rulesBox">
+        <p>Trading involves financial risk, and losses may occur.</p>
+        <p>This bot is for educational purposes only.</p>
+        <p>Always use a demo account before trading with real money.</p>
+        <p>Do not trade during high-impact news events.</p>
+        <p>Only trade when the selected pair and time match the signal.</p>
+        <p>You are fully responsible for your own profit or loss.</p>
+    </div>
+
+    <div class="buttons">
+        <button class="translate-btn" onclick="translateRules()">
+            Translate in Urdu
+        </button>
+
+        <a href="dashboard.html" class="agree-btn">
+            ✔ I Agree
+        </a>
+    </div>
+
+    <div class="note">
+        By clicking "I Agree", you accept all rules and trading risks.
+    </div>
+</div>
+
+<script>
+let isUrdu = false;
+
+function translateRules(){
+    const rulesBox = document.getElementById("rulesBox");
+
+    if(!isUrdu){
+        rulesBox.innerHTML = `
+        <p>Trading mein financial risk hota hai aur nuksan bhi ho sakta hai.</p>
+        <p>Yeh bot sirf educational purpose ke liye banaya gaya hai.</p>
+        <p>Real trading se pehle hamesha demo account use karein.</p>
+        <p>High impact news ke time trading na karein.</p>
+        <p>Sirf us waqt trade lagayein jab pair aur time signal se match kare.</p>
+        <p>Profit ya loss ki poori zimmedari user par hogi.</p>
+        `;
+        isUrdu = true;
+    }else{
+        rulesBox.innerHTML = `
+        <p>Trading involves financial risk, and losses may occur.</p>
+        <p>This bot is for educational purposes only.</p>
+        <p>Always use a demo account before trading with real money.</p>
+        <p>Do not trade during high-impact news events.</p>
+        <p>Only trade when the selected pair and time match the signal.</p>
+        <p>You are fully responsible for your own profit or loss.</p>
+        `;
+        isUrdu = false;
+    }
+}
+</script>
+
+</body>
+</html>

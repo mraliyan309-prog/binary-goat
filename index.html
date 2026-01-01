@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Binary Goat Bot</title>
+
+<!-- MOBILE VIEWPORT -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    min-height:100vh;
+    background:url("ChatGPT Image Dec 27, 2025, 03_25_18 AM.png") no-repeat center center;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* OVERLAY BOX */
+.box{
+    max-width:400px;
+    width:100%;
+    background:rgba(0,0,0,0.65);
+    padding:40px 25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,215,0,0.4);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+    animation:fadeUp 0.6s ease;
+}
+
+/* ANIMATION */
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(25px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+h1{
+    color:#ffd700;
+    font-size:32px;
+    margin-bottom:15px;
+    letter-spacing:2px;
+}
+
+/* DESCRIPTION */
+p{
+    color:#fff;
+    font-size:15px;
+    line-height:1.6;
+    margin-bottom:25px;
+    opacity:0.9;
+}
+
+/* START BUTTON */
+.start-btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:15px 45px;
+    border-radius:40px;
+    font-size:18px;
+    font-weight:bold;
+    color:#000;
+    background:linear-gradient(45deg,#ffcc00,#ff9900);
+    transition:0.3s ease;
+    box-shadow:0 0 15px rgba(255,204,0,0.8);
+    margin-bottom:20px;
+}
+
+.start-btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 25px rgba(255,204,0,1);
+}
+
+/* TRUST BADGES */
+.trust-box{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.trust-item{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,215,0,0.3);
+    padding:12px 10px;
+    border-radius:12px;
+    font-size:13px;
+    color:#fff;
+    text-align:center;
+    box-shadow:0 0 10px rgba(255,215,0,0.15);
+}
+
+/* MOBILE */
+@media(max-width:500px){
+    h1{font-size:28px;}
+    .box{padding:30px 20px;}
+    .trust-box{grid-template-columns:1fr;}
+    .trust-item{font-size:14px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>BINARY GOAT BOT</h1>
+    <p>
+        Smart signals, fast decisions, and powerful strategy. 
+        Start your journey with Binary Goat Bot and trade smarter, not harder.
+    </p>
+
+    <!-- START BUTTON -->
+    <a href="rule.html" class="start-btn">START BOT</a>
+
+    <!-- TRUST BADGES -->
+    <div class="trust-box">
+        <div class="trust-item">✔ No Registration</div>
+        <div class="trust-item">✔ 100% Free Signals</div>
+        <div class="trust-item">✔ No Deposit Required</div>
+        <div class="trust-item">✔ Risk Disclaimer Included</div>
+    </div>
+</div>
+
+</body>
+</html>

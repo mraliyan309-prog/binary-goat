@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Binary Goat Bot – Final</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    min-height:100vh;
+    background:url("ChatGPT Image Dec 27, 2025, 03_25_18 AM.png") no-repeat center center;
+    background-size:cover;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* OVERLAY BOX */
+.overlay{
+    width:100%;
+    max-width:450px;
+    background:rgba(0,0,0,0.7); /* BLACK TRANSPARENT OVERLAY */
+    border-radius:22px;
+    padding:25px;
+    color:#fff;
+}
+
+/* SPLASH SCREEN */
+#splash{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+#splash h1{
+    color:#ffcc00;
+    font-size:36px;
+    letter-spacing:4px;
+}
+#splash p{
+    color:#00ccff;
+    margin-top:10px;
+    text-align:center;
+}
+
+/* TOP TITLE */
+.top-title{
+    font-size:26px;
+    letter-spacing:3px;
+    color:#ffcc00;
+    font-weight:bold;
+    text-align:center;
+    text-shadow:0 0 15px rgba(0,0,0,0.6);
+    margin-bottom:15px;
+}
+
+/* ONLINE TRADERS & UTC TIME */
+.status-box{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+    font-weight:bold;
+    color:#fff;
+    text-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+.status-box div{font-size:14px;}
+
+/* HEADINGS */
+h2{
+    text-align:center;
+    color:#ffcc00;
+    margin-bottom:15px;
+    letter-spacing:2px;
+    text-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+
+/* SELECT DROPDOWNS */
+select{
+    width:100%;
+    padding:13px;
+    border-radius:12px;
+    border:none;
+    margin-bottom:15px;
+    background:rgba(0,0,0,0.8); /* dark background */
+    color:#fff; /* selected text white */
+    -webkit-appearance:none;
+    -moz-appearance:none;
+    appearance:none;
+}
+select option{
+    color:#000; /* option text black */
+    background:#fff; /* option background white */
+}
+
+/* SIGNAL BOX */
+.signal-box{
+    background:rgba(13,13,13,0.5);
+    padding:18px;
+    border-radius:16px;
+    margin-bottom:15px;
+}
+.signal{
+    font-size:34px;
+    font-weight:bold;
+    text-align:center;
+}
+.up{color:#00ff66;}
+.down{color:#ff4444;}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:bold;
+    background:linear-gradient(45deg,#ffcc00,#ff9900);
+    cursor:pointer;
+    transition:0.3s;
+}
+button:disabled{opacity:0.5;}
+button:hover{transform:scale(1.05); box-shadow:0 0 20px rgba(255,204,0,0.7);}
+
+/* HISTORY */
+#history{
+    background:rgba(13,13,13,0.5);
+    padding:14px;
+    border-radius:14px;
+    margin-top:18px;
+    max-height:200px;
+    overflow-y:auto;
+    font-size:13px;
+    color:#fff;
+}
+#history p{margin-bottom:6px;}
+
+/* MOBILE */
+@media(max-width:500px){
+    .top-title{font-size:22px; margin-bottom:10px;}
+    h2{font-size:22px;}
+    select{padding:10px; font-size:14px;}
+    button{font-size:15px; padding:12px;}
+    .signal{font-size:28px;}
+    #history{max-height:150px; font-size:12px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+    <div>
+        <h1>BINARY GOAT</h1>
+        <p>Thanks for connecting our bot</p>
+    </div>
+</div>
+
+<!-- CUSTOM MP3 SOUND -->
+<audio id="signalSound" preload="auto">
+    <source src="alert.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay">
+    <div class="top-title">BINARY GOAT</div>
+
+    <div class="status-box">
+        <div id="onlineTraders">Online Traders: 5000</div>
+        <div id="utcWatch">
+            UTC TIME <div id="utcTime">00:00:00</div>
+        </div>
+    </div>
+
+    <h2>UNLIMITED FREE SIGNALS</h2>
+
+    <!-- PAIRS SELECT -->
+    <select id="pair">
+        <option disabled selected value="">Select Trading Pair</option>
+        <option>EUR/USD OTC</option>
+        <option>GBP/USD OTC</option>
+        <option>USD/JPY OTC</option>
+        <option>AUD/USD OTC</option>
+        <option>USD/CHF OTC</option>
+        <option>USD/CAD OTC</option>
+        <option>NZD/USD OTC</option>
+        <option>EUR/GBP OTC</option>
+        <option>EUR/JPY OTC</option>
+        <option>GBP/JPY OTC</option>
+        <option>AUD/JPY OTC</option>
+        <option>EUR/AUD OTC</option>
+        <option>GBP/AUD OTC</option>
+        <option>BTC/USD OTC</option>
+        <option>ETH/USD OTC</option>
+        <option>LTC/USD OTC</option>
+        <option>XRP/USD OTC</option>
+        <option>BCH/USD OTC</option>
+        <option>DOGE/USD OTC</option>
+    </select>
+
+    <!-- CANDLE TIME SELECT -->
+    <select id="candle">
+        <option disabled selected value="">Select Candle Time</option>
+        <option>1 Minute</option>
+        <option>5 Minutes</option>
+    </select>
+
+    <div class="signal-box">
+        <div class="signal" id="signal">---</div>
+        <div class="info" id="countdown"></div>
+    </div>
+
+    <button id="signalBtn" onclick="scheduleSignal()">GET SIGNAL</button>
+
+    <div id="history">
+        <p><b>Signal History (UTC)</b></p>
+    </div>
+</div>
+
+<script>
+// Splash hide
+setTimeout(()=>{document.getElementById("splash").style.display="none";},4000);
+
+// UTC Clock
+setInterval(()=>{
+    const n=new Date();
+    document.getElementById("utcTime").innerText = 
+    `${String(n.getUTCHours()).padStart(2,'0')}:${String(n.getUTCMinutes()).padStart(2,'0')}:${String(n.getUTCSeconds()).padStart(2,'0')}`;
+},1000);
+
+// Signal Logic
+function scheduleSignal(){
+    const pair = document.getElementById("pair");
+    const candle = document.getElementById("candle");
+    const signal = document.getElementById("signal");
+    const countdown = document.getElementById("countdown");
+    const history = document.getElementById("history");
+    const signalBtn = document.getElementById("signalBtn");
+    const signalSound = document.getElementById("signalSound");
+
+    if(!pair.value || !candle.value){
+        alert("Please select Pair & Candle Time");
+        return;
+    }
+
+    signalBtn.disabled = true;
+    signal.innerText = "WAIT";
+    signal.className = "signal";
+
+    const now = new Date();
+    const target = new Date(now);
+    target.setUTCSeconds(0);
+    target.setUTCMilliseconds(0);
+    target.setUTCMinutes(target.getUTCMinutes()+1);
+
+    const timer = setInterval(()=>{
+        const diff = Math.floor((target - new Date()) / 1000);
+        if(diff <= 0){
+            clearInterval(timer);
+
+            // Generate signal
+            const result = Math.random() > 0.5 ? "UP" : "DOWN";
+            signal.innerText = result;
+            signal.className = "signal " + (result==="UP" ? "up" : "down");
+
+            // Play sound
+            signalSound.currentTime = 0;
+            signalSound.play();
+
+            countdown.innerText = `${pair.value} | ${candle.value}`;
+
+            // Add signal to history
+            const time = `${String(target.getUTCHours()).padStart(2,'0')}:${String(target.getUTCMinutes()).padStart(2,'0')}:00 UTC`;
+            const p = document.createElement("p");
+            p.innerHTML = `[${time}] <b>${pair.value}</b> | ${candle.value} | <b>${result}</b>`;
+            history.appendChild(p);
+
+            // Auto scroll to bottom
+            history.scrollTop = history.scrollHeight;
+
+            signalBtn.disabled = false;
+        }else{
+            countdown.innerText = `Signal in ${diff}s`;
+        }
+    },1000);
+}
+
+// Online traders update
+setInterval(()=>{
+    document.getElementById("onlineTraders").innerText = 
+    "Online Traders: " + (5000 + Math.floor(Math.random()*5000));
+},5000);
+</script>
+
+</body>
+</html>

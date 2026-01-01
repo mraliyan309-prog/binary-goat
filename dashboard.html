@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Binary Goat Bot Dashboard</title>
+
+<!-- ✅ Mobile viewport -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    min-height:100vh;
+    background:url("ChatGPT Image Dec 27, 2025, 03_25_18 AM.png") no-repeat center center;
+    background-size:cover;
+}
+
+/* OVERLAY */
+.overlay{
+    min-height:100vh;
+    width:100%;
+    background:rgba(0,0,0,0.7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* DASHBOARD BOX */
+.dashboard{
+    width:100%;
+    max-width:420px;
+    background:rgba(0,0,0,0.75);
+    padding:35px 25px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,204,0,0.5);
+    color:#fff;
+}
+
+/* TITLE */
+h1{
+    color:#ffcc00;
+    margin-bottom:25px;
+    letter-spacing:2px;
+    font-size:24px;
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border-radius:12px;
+    border:none;
+    outline:none;
+    font-size:15px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:35px;
+    background:linear-gradient(45deg,#ffcc00,#ff9900);
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* LOADING */
+.loading{
+    display:none;
+    margin-top:25px;
+}
+
+.loader{
+    width:45px;
+    height:45px;
+    border:6px solid #333;
+    border-top:6px solid #ffcc00;
+    border-radius:50%;
+    margin:0 auto 10px;
+    animation:spin 1s linear infinite;
+}
+
+.loading p{
+    font-size:14px;
+    opacity:0.9;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+/* SMALL PHONES */
+@media(max-width:360px){
+    h1{font-size:22px;}
+    input{font-size:14px;}
+    button{font-size:16px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+    <div class="dashboard">
+        <h1>DASHBOARD</h1>
+
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="text" id="qid" placeholder="Your Quotex ID">
+
+        <button onclick="joinBot()">JOIN BOT</button>
+
+        <div class="loading" id="loading">
+            <div class="loader"></div>
+            <p>Connecting to Binary Goat Bot...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function joinBot(){
+    let name = document.getElementById("name").value.trim();
+    let qid  = document.getElementById("qid").value.trim();
+
+    if(name === "" || qid === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    document.getElementById("loading").style.display = "block";
+
+    // 5–10 sec loading
+    let delay = Math.floor(Math.random() * (10000 - 5000 + 1)) + 5000;
+
+    setTimeout(function(){
+        window.location.href = "bot.html";
+    }, delay);
+}
+</script>
+
+</body>
+</html>
